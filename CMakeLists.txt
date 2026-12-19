@@ -25,7 +25,7 @@ endif()
 
 add_custom_target(build_all ALL)
 
-set(PROJECT_DIRS "linux_operations")
+set(PROJECT_DIRS "linux_operations;process_synchronization;scheduling;networking;security")
 #set(PROJECT_DIRS "linux_operations;process_synchronization;scheduling;memory_management;networking;security;misc")
 
 # Now I bring in the cmake files so I can call the functions below

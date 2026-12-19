@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-set(PROJ_NAME Portscanner)
+set(PROJ_NAME port_scanner)
 project(${PROJ_NAME})
 
 add_executable(
@@ -15,6 +15,7 @@ target_compile_options(
 )
 
 target_include_directories(${PROJ_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+set(SFML_STATIC_LIBRARIES ON)
 find_package(SFML 3 COMPONENTS Network System REQUIRED)
 target_link_libraries(${PROJ_NAME} PRIVATE SFML::Network SFML::System)
 

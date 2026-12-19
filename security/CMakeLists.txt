@@ -1,0 +1,2 @@
+add_subdirectory(kernel_keypair_talk)
+add_subdirectory(unique_id_generator)

@@ -1,0 +1,6 @@
+add_subdirectory(dining_philosophers)
+add_subdirectory(game_parlor)
+add_subdirectory(producer_consumer)
+add_subdirectory(reader_writer)
+add_subdirectory(sleeping_barbers)
+

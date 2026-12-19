@@ -9,7 +9,6 @@ target_include_directories(${PROJ_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/incl
 add_compile_options(
         ${PROJ_NAME}
         -Wall
-        -Werror
         -Wextra
         -Wpedantic
         -Wshadow

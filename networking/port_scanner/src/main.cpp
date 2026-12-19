@@ -40,15 +40,16 @@ int main(int argc, char* argv[])
 
     // Resolve once, outside the loop — DNS/parse only needs to happen one time.
     // For SFMLv2 we did not need this, but SFMLv3 is more strict and requires this check
-    const std::optional<std::vector<sf::IpAddress>> resolved = sf::Dns::resolve(address);
-    if (!resolved || resolved->empty())
+    //const std::optional<std::vector<sf::IpAddress>> resolved = sf::Dns::resolve(address);
+    const std::optional<sf::IpAddress> resolved = sf::IpAddress::resolve(address);
+    if (!resolved)
     {
         std::cerr << "Error: could not resolve address '" << address << "'\n";
         return 1;
     }
 
     // Use the first resolved address.
-    const sf::IpAddress remote = resolved->front();
+    const sf::IpAddress remote = *resolved;
 
     for (int port : ports) 
     {

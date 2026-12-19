@@ -26,7 +26,7 @@ uint8_t check_args(arguments args) {
         if (args.help) {
                 printf("The purpose for this program can be found in the readme\n");
                 printf("Please provide an address.txt and a process.txt file as such:\n");
-                printf("%s -a ./input/addresses.txt -p ./input/process.txt\n", argv[0]);
+                printf("%s -a ./input/addresses.txt -p ./input/process.txt\n", args[0]);
                 return 1;
         }
         // Check if files were even provided (though this should never invoke technically)
