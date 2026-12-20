@@ -1,42 +1,69 @@
+/******************************************************************************
+* MIT License
+* 
+* Copyright (c) 2027 DRK-512
+* 
+* Permission is hereby granted, free of charge, to any person obtaining a copy
+* of this software and associated documentation files (the "Software"), to deal
+* in the Software without restriction, including without limitation the rights
+* to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+* copies of the Software, and to permit persons to whom the Software is
+* furnished to do so, subject to the following conditions:
+* 
+* The above copyright notice and this permission notice shall be included in all
+* copies or substantial portions of the Software.
+* 
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+* SOFTWARE.
+******************************************************************************/
 #include "functions.h"
 
 #define NUM_TEACHERS 2
 #define NUM_STUDENTS 5
 
-int main() {   
+int main()
+{
 
-    // In our case, the teacher is the writter and the students are the readers 
-    pthread_t teachers[NUM_TEACHERS], students[NUM_STUDENTS];
+        // In our case, the teacher is the writter and the students are the readers
+        pthread_t teachers[NUM_TEACHERS], students[NUM_STUDENTS];
 
-    pthread_mutex_init(&studentMutex, NULL);
-    pthread_mutex_init(&teacherMutex, NULL);
-    sem_init(&writting,0,1);
+        pthread_mutex_init(&studentMutex, NULL);
+        pthread_mutex_init(&teacherMutex, NULL);
+        sem_init(&writting, 0, 1);
 
-    uint8_t i; 
-    // create the threads, and pass in the values with respect to them 
-    for(i=0; i<NUM_TEACHERS; i++){
-        uint8_t* id = malloc(sizeof(uint8_t));
-        *id = i; 
-        pthread_create(&teachers[i], NULL, teacherThread, id);
-    }
-    for(i=0; i<NUM_STUDENTS; i++){
-        uint8_t* id = malloc(sizeof(uint8_t));
-        *id = i; 
-        pthread_create(&students[i], NULL, studentThread, id);
-    }
+        uint8_t i;
+        // create the threads, and pass in the values with respect to them
+        for (i = 0; i < NUM_TEACHERS; i++)
+        {
+                uint8_t *id = malloc(sizeof(uint8_t));
+                *id         = i;
+                pthread_create(&teachers[i], NULL, teacherThread, id);
+        }
+        for (i = 0; i < NUM_STUDENTS; i++)
+        {
+                uint8_t *id = malloc(sizeof(uint8_t));
+                *id         = i;
+                pthread_create(&students[i], NULL, studentThread, id);
+        }
 
-    for(i = 0; i < NUM_TEACHERS; i++) {
-        pthread_join(teachers[i], NULL);
-    }
-    for(i = 0; i < NUM_STUDENTS; i++) {
-        pthread_join(students[i], NULL);
-    }
+        for (i = 0; i < NUM_TEACHERS; i++)
+        {
+                pthread_join(teachers[i], NULL);
+        }
+        for (i = 0; i < NUM_STUDENTS; i++)
+        {
+                pthread_join(students[i], NULL);
+        }
 
-    // make sure to get rid of the semaphores and threads
-    pthread_mutex_destroy(&studentMutex);
-    pthread_mutex_destroy(&teacherMutex);
-    sem_destroy(&writting);
+        // make sure to get rid of the semaphores and threads
+        pthread_mutex_destroy(&studentMutex);
+        pthread_mutex_destroy(&teacherMutex);
+        sem_destroy(&writting);
 
-    return 0;
-    
+        return 0;
 }

@@ -1,8 +1,32 @@
+/******************************************************************************
+* MIT License
+* 
+* Copyright (c) 2027 DRK-512
+* 
+* Permission is hereby granted, free of charge, to any person obtaining a copy
+* of this software and associated documentation files (the "Software"), to deal
+* in the Software without restriction, including without limitation the rights
+* to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+* copies of the Software, and to permit persons to whom the Software is
+* furnished to do so, subject to the following conditions:
+* 
+* The above copyright notice and this permission notice shall be included in all
+* copies or substantial portions of the Software.
+* 
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+* SOFTWARE.
+******************************************************************************/
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-void addStrings(char num1[], char num2[]) {
+void addStrings(char num1[], char num2[])
+{
         unsigned long long len1 = strlen(num1), len2 = strlen(num2);
         unsigned long long rS     = len2 + 1;
         char              *result = (char *)calloc(rS, sizeof(char));
@@ -14,12 +38,16 @@ void addStrings(char num1[], char num2[]) {
                 diff = 1;
 
         // Traverse both strings from right to left
-        for (i = rS - 1; i > 0; i--) {
+        for (i = rS - 1; i > 0; i--)
+        {
 
-                if ((i - diff) > 0) {
+                if ((i - diff) > 0)
+                {
                         digit1 = num1[i - diff - 1] - '0';
                         digit2 = num2[i - 1] - '0';
-                } else {
+                }
+                else
+                {
                         digit1 = 0;
                         digit2 = num2[i - 1] - '0';
                 }
@@ -28,21 +56,30 @@ void addStrings(char num1[], char num2[]) {
 
                 // sum can only be a single digit, so that is why we have the
                 // carry
-                if (sum > 9) {
+                if (sum > 9)
+                {
                         sum -= 10;
                         carry = 1;
-                } else {
+                }
+                else
+                {
                         carry = 0;
                 }
 
-                if (i != 1) {
+                if (i != 1)
+                {
                         result[i] = sum + '0';
-                } else {
+                }
+                else
+                {
                         result[1] = sum + '0';
-                        if (carry == 0) {
+                        if (carry == 0)
+                        {
                                 memmove(result, result + 1, rS);
                                 rS--;
-                        } else {
+                        }
+                        else
+                        {
                                 result[0] = carry + '0';
                         }
                 }
@@ -54,7 +91,8 @@ void addStrings(char num1[], char num2[]) {
         free(result);
 }
 
-int main() {
+int main()
+{
         // Declare and initialize two strings representing numbers
         char num1[] = "10284720757613717413913";
         char num2[] = "166410277506205636620961";

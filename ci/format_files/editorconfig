@@ -1,23 +1,38 @@
 [*.sh]
-   # Ensure we use utf-8 characters in our code
-   charset = utf-8
-   # Unix-style newlines with a newline ending every file
-   end_of_line = lf
-   # 8 spaces per tab
-   indent_size = 8
-   # Use space > tabs
-   indent_style = space
-   # like -kp: Keep column alignment paddings, I want 8 space tabs > perserve whatever is there
-   keep_padding = false
-   # like -sr: redirect operators will be followed by a space
-   space_redirects = true
-   # like -bn: binary p[s (&& or |) may start a line
-   binary_next_line = true
-   # like -ci: indents switch cases
-   switch_case_indent = true
-   # like -fn function opening braces are place on same line instead of separate line
-   function_next_line = false
-   # Check whitespace at end of line
-   trim_trailing_whitespace = true
-   # Since this is only for bash, we will use the bash shell format
-   shell_variant = bash
+# Project convention: use UTF-8 source files.
+charset = utf-8
+
+# Project convention: write Unix-style line endings.
+end_of_line = lf
+
+# Project convention: ensure each file ends with one newline.
+insert_final_newline = true
+
+# Indentation
+indent_size = 8
+indent_style = space
+tab_width = 8
+
+# Preserve manually maintained column alignment where shfmt supports it.
+keep_padding = false
+
+# shfmt: place a function opening brace on the next line. (allman case)
+function_next_line = true
+
+# Make conventional operators surrounded by single spaces."
+space_redirects = true
+
+# Split after an operator.
+binary_next_line = false
+
+# Statements that are contained within code block such as loops, if-else
+# constructs, and switches are indented.
+switch_case_indent = true
+
+# Remove whitespace occurring before a newline.
+trim_trailing_whitespace = true
+
+# shfmt parsing setting: format .sh files as Bash.
+# Note: a #!/bin/sh shebang may indicate that a particular script should be
+# POSIX shell instead; use a narrower override section for those scripts.
+shell_variant = bash

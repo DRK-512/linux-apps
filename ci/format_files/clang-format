@@ -1,21 +1,43 @@
-# Indentation: 8 spaces per tab, spaces instead of tabs (Linux Kernel Style)
 BasedOnStyle: LLVM
-IndentWidth: 8
-UseTab: Never
 
-# Keep column alignment paddings
-# no direct key, but AlignConsecutiveAssignments/Declarations can help
-AlignConsecutiveAssignments: true
+# Indentation
+IndentWidth: 8
+ContinuationIndentWidth: 8
+
+# Preprocessor statements such #defines are never indented.
+IndentPPDirectives: None
+
+# Curly brace follow allman
+BreakBeforeBraces: Allman
+
+# Blocks of variable declarations shall be aligned so that the various parts
+# of each statement line up vertically.
 AlignConsecutiveDeclarations: true
 
-# Binary operators may start a line
-BreakBeforeBinaryOperators: All
+# Blocks of similar assignment statements shall be aligned so that the equal
+# signs line up vertically.
+AlignConsecutiveAssignments: true
 
-# Indent switch cases
-IndentCaseLabels: true
+# trailing comments should also be aligned when appropriate.
+AlignTrailingComments: true
 
-# Function opening braces on same line
-BreakBeforeBraces: Attach
+# "If arguments for a method/function call statement exceed reasonable length
+# then the arguments should be wrapped to additional lines and aligned for
+# enhanced readability with each subsequent line aligned with the first argument.
+AlignAfterOpenBracket: Align
 
-# max column length is 120 chars
+# Spacing Around Conventional Operators
+BreakBeforeBinaryOperators: None
+
+# Spacing Around Reserved Words
+SpaceBeforeParens: ControlStatements
+
+# Spacing inside Parenthesis
+SpacesInParentheses: false
+
+# Split after a comma.
+AlignOperands: Align
+
+# ColumnLimit 120
 ColumnLimit: 120
+ReflowComments: false

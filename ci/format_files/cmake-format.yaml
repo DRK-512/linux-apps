@@ -1,24 +1,38 @@
 format:
-   # 8 space tabs
+   # Indentation
    tab_size: 8
-   # Use spaces instead of tabs
    use_tabchars: false
-   # Trailing parenthesis on its own line
-   dangle_parens: true
-   # Max length per line
+
+   # Produces CMake control statements such as: if (CONDITION)
+   separate_ctrl_name_with_space: true
+
+   # Produces CMake commands such as: add_library(target ...)
+   separate_fn_name_with_space: false
+
+   # collumn limit
    line_width: 120
-   # What style line endings to use in the output.
-   line_ending: 'unix'
-   # If true, the argument lists which are known to be sortable will be sorted
-   # lexicographicall
-   enable_sort: true
+
+   # Place a wrapped command's closing parenthesis on its own line
+   dangle_parens: true
+
+   # Align the new line with the beginning of the expression on the previous line.
+   dangle_align: prefix
+
+   # Preserve the line-ending style already used by each input file.
+   line_ending: auto
+
+   # Do not change the order of CMake arguments merely for formatting.
+   enable_sort: false
+   autosort: false
+
 markup:
-   # Disable comment markup parsing and reflow - this is the KEY setting
-   # that prevents cmake-format from merging/wrapping your multi-line comments
+   # Preserve existing comments and their manually authored layout; do not
+   # reflow, merge, or reinterpret comment text.
    enable_markup: false
-   # Treat the first comment in each listfile as literal (preserved as-is)
+
+   # Preservation setting. It is redundant while enable_markup is false, but
+   # protects the leading file-comment block if markup is later enabled.
    first_comment_is_literal: true
-   # Don't auto-generate or canonicalize hash rulers (####### lines)
+
+   # Preservation setting: do not normalize manually authored hash rulers.
    canonicalize_hashrulers: false
-   # Effectively disable hash ruler generation by requiring a huge min length
-   hashruler_min_length: 1000

@@ -1,10 +1,34 @@
+/******************************************************************************
+* MIT License
+* 
+* Copyright (c) 2027 DRK-512
+* 
+* Permission is hereby granted, free of charge, to any person obtaining a copy
+* of this software and associated documentation files (the "Software"), to deal
+* in the Software without restriction, including without limitation the rights
+* to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+* copies of the Software, and to permit persons to whom the Software is
+* furnished to do so, subject to the following conditions:
+* 
+* The above copyright notice and this permission notice shall be included in all
+* copies or substantial portions of the Software.
+* 
+* THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+* IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+* FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+* AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+* LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+* OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+* SOFTWARE.
+******************************************************************************/
 
 #include "functions.h"
 
 /*
  * Description: Returns the filepath to the PID's status file
  */
-char *getFilePath(int pid, int vmem) {
+char *getFilePath(int pid, int vmem)
+{
 
         char  file_path[500] = "/proc/";
         char  pidStr[100];
@@ -14,9 +38,12 @@ char *getFilePath(int pid, int vmem) {
         strcat(file_path, pidStr);
 
         /* Content for vmem is in statm, not status */
-        if (vmem) {
+        if (vmem)
+        {
                 strcat(file_path, "/statm");
-        } else {
+        }
+        else
+        {
                 strcat(file_path, "/status");
         }
 
@@ -28,11 +55,13 @@ char *getFilePath(int pid, int vmem) {
  *  Input to the method: The struct of options
  *  Description: Checks if the file exists, and will return 1 if it does
  */
-int checkFile(int pid) {
+int checkFile(int pid)
+{
 
         char *file_path = getFilePath(pid, 0);
 
-        if (access(file_path, F_OK) == 0) {
+        if (access(file_path, F_OK) == 0)
+        {
                 return 1;
         }
         printf("A program with PID %d does not exist\n", pid);
@@ -42,7 +71,8 @@ int checkFile(int pid) {
 /*
  *  Description: This will print the command that ran the program
  */
-void print_cmdline(int pid) {
+void print_cmdline(int pid)
+{
 
         char *file_path = getFilePath(pid, 0);
         FILE *in_file   = fopen(file_path, "r");
@@ -57,7 +87,8 @@ void print_cmdline(int pid) {
 /*
  * Description: This will print the virtual memory
  */
-void print_vmem(int pid) {
+void print_vmem(int pid)
+{
 
         char *file_path = getFilePath(pid, 1);
         FILE *in_file   = fopen(file_path, "r");
@@ -74,7 +105,8 @@ void print_vmem(int pid) {
 /*
  * Description: This will print the state of the program
  */
-void print_state(int pid) {
+void print_state(int pid)
+{
 
         char *file_path = getFilePath(pid, 0);
         FILE *in_file   = fopen(file_path, "r");
@@ -91,7 +123,8 @@ void print_state(int pid) {
 /*
  * Description: This will print the programs runtime
  */
-void print_programtime(int pid) {
+void print_programtime(int pid)
+{
 
         char *file_path = getFilePath(pid, 0);
         FILE *in_file   = fopen(file_path, "r");
@@ -101,7 +134,8 @@ void print_programtime(int pid) {
         long unsigned int real_time, hours, minutes, seconds;
 
         /* jump to arguments 14 and 15 for the program time */
-        for (i = 0; i < 13; i++) {
+        for (i = 0; i < 13; i++)
+        {
                 fscanf(in_file, "%*s");
         }
 
@@ -121,7 +155,8 @@ void print_programtime(int pid) {
  * Brief description of the task: This will show the options if the user types
  * in an incorrect argument
  */
-void show_options() {
+void show_options()
+{
         printf("Invalid Input\n");
         printf("Options for this program: \n");
         printf("-p <pid> : Returned info is about this pid. If option is not "
@@ -139,9 +174,11 @@ void show_options() {
 /*
  * Description: This will print the values of the options
  */
-void print_values(options opts) {
+void print_values(options opts)
+{
         /* Check if stat file for the PID exists */
-        if (checkFile(opts.pid)) {
+        if (checkFile(opts.pid))
+        {
                 /* Stat files have a most of the information we need for this
                  * project */
                 printf("PID: %d", opts.pid);

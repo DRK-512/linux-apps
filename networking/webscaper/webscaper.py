@@ -1,32 +1,61 @@
+###############################################################################
+# MIT License
+#
+# Copyright (c) 2027 DRK-512
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
+###############################################################################
 import os                                       # For handling file system operations
-import requests                                 # For making HTTP requests to websites
+# For making HTTP requests to websites
+import requests
 from bs4 import BeautifulSoup                   # For parsing HTML content
 from urllib.parse import urljoin, urlparse      # For URL manipulation
 import time                                     # For adding delays between requests
 import logging                                  # For logging scraper activity
 from urllib.robotparser import RobotFileParser  # For checking robots.txt rules
-from urllib.error import URLError               # For handling URL-related errors
+# For handling URL-related errors
+from urllib.error import URLError
 
 # Configure logging to output to both file and console
 # This helps track scraper activity and debug issues
 logging.basicConfig(
     level=logging.INFO,  # Set logging level to INFO to capture relevant events
-    format='%(asctime)s - %(levelname)s - %(message)s',  # Log format with timestamp
+    # Log format with timestamp
+    format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
         logging.FileHandler('scraper.log'),  # Save logs to scraper.log file
         logging.StreamHandler()  # Also print logs to console
     ]
 )
 
+
 class WebScraper:
     # WebScraper class to encapsulate all scraping functionality
     def __init__(self, base_dir="./scraped_pages", max_depth=3, delay=1.0):
         # Initialize the scraper with configurable parameters
-        self.base_dir = os.path.abspath(base_dir)  # Convert base_dir to absolute path for consistency
+        # Convert base_dir to absolute path for consistency
+        self.base_dir = os.path.abspath(base_dir)
         self.max_depth = max_depth  # Maximum recursion depth for scraping
         self.delay = delay  # Delay between requests to avoid overwhelming servers
         self.visited_urls = set()  # Set to track visited URLs to avoid duplicates
-        self.session = requests.Session()  # Create a session for persistent HTTP connections
+        # Create a session for persistent HTTP connections
+        self.session = requests.Session()
         # Set a user-agent to identify the scraper to servers
         self.session.headers.update({
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
@@ -54,7 +83,7 @@ class WebScraper:
             if not self.can_fetch(url):
                 logging.warning(f"robots.txt disallows scraping: {url}")
                 return None
-                
+
             # Respect the delay to avoid overwhelming the server
             time.sleep(self.delay)
             # Make an HTTP GET request with a timeout of 10 seconds
@@ -69,8 +98,10 @@ class WebScraper:
     def save_page(self, url, content):
         # Save the downloaded HTML content to a file
         try:
-            filename = self.get_filename(url)  # Generate a filename for the URL
-            os.makedirs(os.path.dirname(filename), exist_ok=True)  # Create directories if needed
+            # Generate a filename for the URL
+            filename = self.get_filename(url)
+            # Create directories if needed
+            os.makedirs(os.path.dirname(filename), exist_ok=True)
             # Write the content to the file with UTF-8 encoding
             with open(filename, "w", encoding="utf-8") as f:
                 f.write(content)
@@ -89,7 +120,7 @@ class WebScraper:
             path += 'index.html'  # Append index.html for directory URLs
         elif not os.path.splitext(path)[1]:
             path += '.html'  # Add .html extension if none exists
-            
+
         # Clean the network location (domain) to avoid invalid characters
         netloc = parsed_url.netloc.replace(':', '_')
         # Clean the path to avoid problematic characters in filenames
@@ -101,20 +132,21 @@ class WebScraper:
         # Recursively scrape a website up to the specified depth
         if depth is None:
             depth = self.max_depth  # Use default max_depth if not specified
-            
+
         # Stop if depth limit reached or URL already visited
         if depth < 0 or url in self.visited_urls:
             return
-            
+
         self.visited_urls.add(url)  # Mark URL as visited
-        logging.info(f"Scraping (depth {depth}): {url}")  # Log current URL and depth
-        
+        # Log current URL and depth
+        logging.info(f"Scraping (depth {depth}): {url}")
+
         html_content = self.download_page(url)  # Download the page content
         if not html_content:
             return  # Skip if download failed
-            
+
         self.save_page(url, html_content)  # Save the downloaded content
-        
+
         try:
             # Parse the HTML content using BeautifulSoup
             soup = BeautifulSoup(html_content, "html.parser")
@@ -124,15 +156,16 @@ class WebScraper:
                 next_url = urljoin(url, link["href"])
                 parsed_next = urlparse(next_url)  # Parse the next URL
                 parsed_current = urlparse(url)  # Parse the current URL
-                
+
                 # Only follow links on the same domain and with http(s) scheme
-                if (parsed_next.netloc == parsed_current.netloc and 
-                    parsed_next.scheme in ['http', 'https']):
+                if (parsed_next.netloc == parsed_current.netloc and
+                        parsed_next.scheme in ['http', 'https']):
                     # Recursively scrape the next URL with decremented depth
                     self.scrape_website(next_url, depth - 1)
         except Exception as e:
             # Log any errors during HTML parsing
             logging.error(f"Error parsing {url}: {e}")
+
 
 def main():
     # Main function to start the scraping process
@@ -147,6 +180,7 @@ def main():
     finally:
         # Ensure the HTTP session is properly closed
         scraper.session.close()
+
 
 if __name__ == "__main__":
     main()  # Run the main function if script is executed directly

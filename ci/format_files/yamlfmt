@@ -1,0 +1,69 @@
+
+extends: default
+
+rules:
+  # --- Indentation ---
+  indentation:
+    spaces: 8
+    indent-sequences: true
+    check-multi-line-strings: true
+
+  # --- Line length ---
+  line-length:
+    max: 120
+    allow-non-breakable-inline-mappings: true
+    allow-non-breakable-words: true
+
+  # --- Document start ---
+  document-start: disable
+
+  # --- Comments ---
+  comments:
+    require-starting-space: true
+    min-spaces-from-content: 2
+
+  comments-indentation: enable
+
+  # --- Empty lines ---
+  # Allows exactly the style you want:
+  #   variables:
+  #     ...
+  #
+  #   default:
+  #     ...
+  empty-lines:
+    max: 1          # one blank line between major sections is allowed
+    max-start: 0    # no blank lines at the very top of the file
+    max-end: 1      # at most one blank line at the end of the file
+
+  # --- Trailing spaces ---
+  trailing-spaces: enable
+
+  # --- New lines (LF only) ---
+  new-lines:
+    type: unix
+
+  # --- Other consistency rules ---
+  braces:
+    min-spaces-inside: 0
+    max-spaces-inside: 0
+  brackets:
+    min-spaces-inside: 0
+    max-spaces-inside: 0
+  colons:
+    max-spaces-before: 0
+    max-spaces-after: 1
+  commas:
+    max-spaces-before: 0
+    min-spaces-after: 1
+    max-spaces-after: 1
+  hyphens:
+    max-spaces-after: 1
+  key-duplicates: enable
+  truthy:
+    allowed-values: ['true', 'false']
+    check-keys: false
+
+formatter:
+  retain_line_breaks: true
+  retain_line_breaks_single: true

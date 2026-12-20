@@ -1,16 +1,39 @@
-# cargo +nightly fmt
+# Required because several settings below are rustfmt nightly-only options.
+# Run with: cargo +nightly fmt
 unstable_features = true
 
-# Person features
-wrap_comments = true
-binop_separator = "Back"
-brace_style = "SameLineWhere"
-format_strings = true
-struct_lit_width = 120
-
-# Both from linux guidelines
-max_width = 120
-array_width = 120
+# Indentation
 tab_spaces = 8
-error_on_line_overflow = true
+hard_tabs = false
+
+# Curly Brace Alignment with Allman case
+brace_style = "AlwaysNextLine"
+control_brace_style = "AlwaysNextLine"
+empty_item_single_line = false
+
+# Split after an operator
+binop_separator = "Back"
+
+# Collumn limit 120
+max_width = 120
+fn_call_width = 120
+chain_width = 120
+array_width = 120
+struct_lit_width = 120
+struct_variant_width = 120
+attr_fn_like_width = 120
+comment_width = 120
+
+# Using blank lines to separate logically distinct blocks of code.
 blank_lines_upper_bound = 1
+
+# Reflow ordinary comments to the configured comment width.
+wrap_comments = true
+
+# Fail formatting rather than silently leaving non-comment/non-string lines
+# longer than max_width.
+error_on_line_overflow = true
+
+# Fail if rustfmt leaves comments or string literals unformatted or leaves
+# trailing whitespace.
+error_on_unformatted = true
