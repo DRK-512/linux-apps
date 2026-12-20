@@ -1,0 +1,71 @@
+
+# I will be pushing directly to main, so I will just make this run every time I make a push to main
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  # Builds ci/containers/Dockerfile and pushes it to GHCR so the build job can
+  # run inside it. Layers are cached so SFML/Unity are not recompiled every run.
+  image:
+    # So github only has ubuntu apparently, it also has windows and macOS, but as far as linux goes
+    # All I need this for is to run docker so I can run my container and then my build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.name.outputs.image }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # GHCR image names must be lowercase
+      - name: Compute image name
+        id: name
+        run: |
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}-build:${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push the Rocky build-environment image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ci/containers/Dockerfile
+          tags: ${{ steps.name.outputs.image }}
+          push: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  build:
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    container:
+      image: ${{ needs.image.outputs.image }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build
+
+      # Serial on purpose: a clean parallel build currently trips over the
+      # add_compile_options bug in linux_operations/modified_cp.
+      - name: Build
+        run: cmake --build build
